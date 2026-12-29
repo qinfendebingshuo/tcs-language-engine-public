@@ -1,0 +1,1221 @@
+{
+  "protocol": "TCS KB",
+  "version": "1.0",
+  "compatibleMajor": 1,
+  "transport": {
+    "type": "MCP Streamable HTTP",
+    "path": "/mcp",
+    "versions": [
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26"
+    ],
+    "perRequestHeaders": {
+      "version": "2026-07-28",
+      "required": [
+        "MCP-Protocol-Version",
+        "MCP-Method"
+      ],
+      "toolHeader": "MCP-Name"
+    }
+  },
+  "discovery": [
+    "OAuth protected resource metadata",
+    "initialize",
+    "tools/list"
+  ],
+  "auth": {
+    "type": "OAuth authorization code",
+    "pkce": "S256",
+    "scope": "kb.read",
+    "ownerConsent": true,
+    "dynamicRegistration": true,
+    "redirect": "owner-approved exact callback"
+  },
+  "project": {
+    "protocol": "TCS-project/1",
+    "world": "TCS-GLW-0001",
+    "domain": "TCS-GLW-0001-D06",
+    "engine": "TCS-GLW-0001-D06-TCSENGINE",
+    "authority": "本地演示不授予世界权限。远端必须核验当次登记、授权、版本、工作区和工具列表。",
+    "scopes": [
+      "kb.read",
+      "kb.project"
+    ],
+    "transport": {
+      "path": "/mcp",
+      "requestMaxBytes": 32768
+    },
+    "hostDiscovery": [
+      "installed-version",
+      "authorized-connection",
+      "tools/list",
+      "project_info",
+      "verified-completion-event",
+      "durable-outbox"
+    ],
+    "tools": [
+      {
+        "name": "project_find",
+        "description": "搜索知识库里的文字，返回命中项编号和摘要。Search by text, kind or fields.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "kind": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "under": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "where": {
+              "type": "object"
+            },
+            "form": {
+              "type": "string",
+              "enum": [
+                "page",
+                "block"
+              ]
+            },
+            "sort": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "descending": {
+              "type": "boolean"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "仅在已获历史读取授权时指定修订"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_get",
+        "description": "按对象编号读取原文、来源、子项和关联。Read an item by object ID.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "in",
+                "out"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "仅在已获历史读取授权时指定修订"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_context",
+        "description": "查对象编号对应的原文、上级、相邻文字和引用。Read context and sources.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "in",
+                "out"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "仅在已获历史读取授权时指定修订"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_links",
+        "description": "从已知对象查引用，沿 target.id 继续查下一项。List links or backlinks by object ID.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "in",
+                "out"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "仅在已获历史读取授权时指定修订"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_trace",
+        "description": "id 和 to 都用对象编号。两端已知时查最短路径，目标未知先用 kb_links。Trace between two object IDs.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "in",
+                "out"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "仅在已获历史读取授权时指定修订"
+            }
+          },
+          "required": [
+            "id",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_children",
+        "description": "按顺序列出对象的子项。List children of an item.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "仅在已获历史读取授权时指定修订"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_view",
+        "description": "用对象编号打开动态视图。Open a saved view.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "under": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180,
+              "description": "当前项目内的对象编号"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "仅在已获历史读取授权时指定修订"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_preview",
+        "description": "预览批量改动。base 是读取时的 revision。返回 hash，不保存。 operations 支持 create(id,form=page或block,kind,text,parent?,fields?), edit(id,text?,fields?), move(id,parent,before?), remove(id), define(id,from,to), link/unlink(type,from,to)，每项用 action 指定。 只有显式 publish 中的项目回执可分享，withdraw 撤下。可用空操作列表单独调整分享。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 32,
+              "items": {
+                "type": "object"
+              }
+            },
+            "publish": {
+              "minItems": 1,
+              "maxItems": 32,
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              }
+            },
+            "withdraw": {
+              "minItems": 1,
+              "maxItems": 32,
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              }
+            }
+          },
+          "required": [
+            "base",
+            "reason",
+            "operations"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false,
+          "destructiveHint": false
+        }
+      },
+      {
+        "name": "project_commit",
+        "description": "保存预览过的同一批改动。expect 必须是预览返回的 hash。 operations 支持 create(id,form=page或block,kind,text,parent?,fields?), edit(id,text?,fields?), move(id,parent,before?), remove(id), define(id,from,to), link/unlink(type,from,to)，每项用 action 指定。 只有显式 publish 中的项目回执可分享，withdraw 撤下。可用空操作列表单独调整分享。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 32,
+              "items": {
+                "type": "object"
+              }
+            },
+            "expect": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "publish": {
+              "minItems": 1,
+              "maxItems": 32,
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              }
+            },
+            "withdraw": {
+              "minItems": 1,
+              "maxItems": 32,
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              }
+            }
+          },
+          "required": [
+            "base",
+            "reason",
+            "operations",
+            "expect"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false,
+          "destructiveHint": true
+        }
+      },
+      {
+        "name": "project_info",
+        "description": "重入先查当前项目版本、变更原因、对象及关系数量，远程同时刷新协作回执",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_lookup",
+        "description": "按原写入请求号查证落盘结果，结果未知时禁止重发",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "requestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          },
+          "required": [
+            "requestId"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "project_inbox",
+        "description": "核对获准的项目回执。每次完整替换可见清单，失验清空",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      }
+    ],
+    "completionSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "matter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC ISO 8601，含三位毫秒和 Z"
+        },
+        "completion": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "progress": {
+          "type": "string",
+          "minLength": 1,
+          "description": "可交付摘要，UTF-8 小于 16000 字节"
+        }
+      },
+      "required": [
+        "system",
+        "phase",
+        "matter",
+        "completedAt",
+        "completion",
+        "inputs",
+        "sequence",
+        "progress"
+      ]
+    },
+    "completionTools": [
+      "project_info",
+      "project_get",
+      "project_preview",
+      "project_commit",
+      "project_lookup"
+    ],
+    "order": [
+      "project_info",
+      "project_get",
+      "project_preview",
+      "project_commit",
+      "project_lookup",
+      "project_get"
+    ],
+    "id": "tcs-completion-{completion}",
+    "result": {
+      "state": "完成",
+      "feedback": "已确认",
+      "envelope": [
+        "action",
+        "id",
+        "version",
+        "hash",
+        "view"
+      ],
+      "projectScope": "view.scope",
+      "preview": "view.hash -> expect",
+      "proof": [
+        "view.committed",
+        "view.requestId",
+        "view.revision",
+        "view.hash"
+      ]
+    },
+    "stop": [
+      "unverified",
+      "stale-version",
+      "scope-mismatch",
+      "conflict",
+      "unknown-result",
+      "tool-binding-invalid"
+    ],
+    "admission": {
+      "registry": "GSC-MAIL-0001",
+      "receiver": "M002",
+      "role": "拾汐",
+      "live": false,
+      "registration": "首次参与按现行登记簿使用本人邮箱申请，核验和获准绑定后才有发起号。没有编号不得猜号。",
+      "subject": "[GLP1-M002-01-{sender}]【协作】{matter}/{child}｜申请 TCS 独立项目准入",
+      "reply": "[GLP1-{sender}-04-M002]【交付】{matter}/{nextChild}｜TCS 独立项目准入",
+      "request": {
+        "protocol": "TCS-project-access/1",
+        "facility": "GSC-MAIL-0001",
+        "target": "TCS-GLW-0001-D06-TCSENGINE",
+        "pattern": "Mddd-YYYYMMDD-nnn",
+        "firstChild": "01",
+        "scopes": [
+          "kb.read",
+          "kb.project"
+        ],
+        "required": [
+          "message_id",
+          "matter",
+          "child",
+          "sender",
+          "subjectId",
+          "agentId",
+          "mandateId",
+          "projectId",
+          "clientId",
+          "scopes"
+        ]
+      },
+      "conditions": [
+        "registered-member",
+        "verified-mailbox",
+        "delegated-request",
+        "eligible-project",
+        "active-issuer"
+      ],
+      "redemption": [
+        "one-use",
+        "expires",
+        "bound-subject-agent-project-client-scopes",
+        "separate-human-deployment-consent",
+        "recheck-registry"
+      ]
+    }
+  },
+  "references": {
+    "search": "id is a versioned reference for fetch. itemId is the literal object ID.",
+    "fetch": "Use the complete search id. Check metadata.revision and metadata.itemId.",
+    "kb": "id, to and under are literal object IDs. Never infer a version from a colon.",
+    "revision": "Optional non-negative safe integer. Checks the current revision only. Omit if unspecified.",
+    "format": "A versioned reference joins the decimal revision with the unmodified object ID using one colon."
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "搜索获准资料。id 是给 fetch 的版本引用，itemId 是给 kb_* 的对象编号。跨次查证需核对 revision。Search by text.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "一小段原文或关键词。"
+          }
+        }
+      }
+    },
+    {
+      "name": "fetch",
+      "description": "用 search 的完整 id 取回原文、出处和关联。后续 kb_* 使用 metadata.itemId 或 metadata.links[].id。Fetch by versioned ID.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "保持 search 返回的 id 原样，含版本前缀。"
+          }
+        }
+      }
+    },
+    {
+      "name": "kb_find",
+      "description": "搜索知识库里的文字，返回命中项编号和摘要。Search by text, kind or fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "under": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "where": {
+            "type": "object"
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "page",
+              "block"
+            ]
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "可选，要求当前读到的版本与指定版本一致。不能查询历史。"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "kb_get",
+      "description": "按对象编号读取原文、来源、子项和关联。Read an item by object ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "in",
+              "out"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "可选，要求当前读到的版本与指定版本一致。不能查询历史。"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "kb_context",
+      "description": "查对象编号对应的原文、上级、相邻文字和引用。Read context and sources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "in",
+              "out"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "可选，要求当前读到的版本与指定版本一致。不能查询历史。"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "kb_links",
+      "description": "从已知对象查引用，沿 target.id 继续查下一项。List links or backlinks by object ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "in",
+              "out"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "可选，要求当前读到的版本与指定版本一致。不能查询历史。"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "kb_trace",
+      "description": "id 和 to 都用对象编号。两端已知时查最短路径，目标未知先用 kb_links。Trace between two object IDs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "in",
+              "out"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "可选，要求当前读到的版本与指定版本一致。不能查询历史。"
+          }
+        },
+        "required": [
+          "id",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "kb_children",
+      "description": "按顺序列出对象的子项。List children of an item.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "可选，要求当前读到的版本与指定版本一致。不能查询历史。"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "kb_view",
+      "description": "用对象编号打开动态视图。Open a saved view.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "under": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "对象编号，取自 item.id、target.id 或 search 的 itemId。指定版本用 revision 单独传入。"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "可选，要求当前读到的版本与指定版本一致。不能查询历史。"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "envelope": {
+    "request": "JSON-RPC 2.0 tools/call",
+    "success": "result.structuredContent or equivalent result.content[0].text JSON",
+    "toolError": "result.isError=true, code in result.content[0].text",
+    "rpcError": "error.code and error.message"
+  },
+  "results": {
+    "search": {
+      "results": "{id:string,itemId:string,revision:integer,title:string,url:string}[]"
+    },
+    "fetch": {
+      "id": "string",
+      "itemId": "string",
+      "revision": "integer",
+      "title": "string",
+      "text": "string",
+      "url": "string",
+      "metadata": "{itemId,revision,source,path,links}"
+    },
+    "kb_find": {
+      "revision": "integer",
+      "items": "hit[]",
+      "next": "integer|null"
+    },
+    "kb_get": {
+      "revision": "integer",
+      "item": "object",
+      "path": "object[]",
+      "links": "edge[]",
+      "children": "object[]",
+      "nextLink": "integer|null",
+      "nextChild": "integer|null"
+    },
+    "kb_context": {
+      "revision": "integer",
+      "item": "object",
+      "path": "object[]",
+      "adjacent": "object[]",
+      "links": "edge[]",
+      "next": "integer|null"
+    },
+    "kb_children": {
+      "revision": "integer",
+      "items": "hit[]",
+      "next": "integer|null"
+    },
+    "kb_links": {
+      "revision": "integer",
+      "items": "edge[]",
+      "next": "integer|null"
+    },
+    "kb_trace": {
+      "revision": "integer",
+      "from": "hit",
+      "steps": "edge[]|null"
+    },
+    "kb_view": {
+      "revision": "integer",
+      "items": "hit[]",
+      "next": "integer|null"
+    }
+  },
+  "types": {
+    "hit": "{id,form,kind,text,source,path:string[]}",
+    "edge": "{type,direction,target:hit,on?:string}",
+    "object": "{id,form,kind,text,parent?,source?,fields?,view?}"
+  },
+  "errors": {
+    "401": "authorization required",
+    "-32602": "invalid-arguments or tool-not-allowed",
+    "invalid-reference": "fetch needs the original versioned reference",
+    "stale-result-search-again": "version changed, do not mix results",
+    "not-found": "not available within current scope",
+    "access-denied": "stop, do not retry with different parameters",
+    "invalid-request": "invalid operation or parameter",
+    "unavailable": "service unavailable"
+  },
+  "example": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "search",
+      "arguments": {
+        "query": "玻璃识别"
+      }
+    }
+  },
+  "errorExample": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "isError": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "not-found"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.tcs-local/
+.lab/
+my-local-project/
+*.sqlite*
+.DS_Store
+.env*
