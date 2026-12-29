@@ -9,15 +9,18 @@ const properties={system:label,phase:label,matter:label,completedAt:{type:"strin
   progress:{type:"string",minLength:1,description:"可交付摘要，UTF-8 小于 16000 字节"}};
 export const completionSchema={type:"object",additionalProperties:false,properties,required:Object.keys(properties)};
 export const admission={
-  registry:"GSC-MAIL-0001",receiver:"M002",role:"拾汐",live:false,
-  registration:"首次参与按现行登记簿使用本人邮箱申请，核验和获准绑定后才有发起号。没有编号不得猜号。",
-  subject:"[GLP1-M002-01-{sender}]【协作】{matter}/{child}｜申请 TCS 独立项目准入",
-  reply:"[GLP1-{sender}-04-M002]【交付】{matter}/{nextChild}｜TCS 独立项目准入",
-  request:{protocol:"TCS-project-access/1",facility:"GSC-MAIL-0001",target:engine,
-    pattern:"Mddd-YYYYMMDD-nnn",firstChild:"01",scopes:["kb.read","kb.project"],
-    required:["message_id","matter","child","sender","subjectId","agentId","mandateId","projectId","clientId","scopes"]},
-  conditions:["registered-member","verified-mailbox","delegated-request","eligible-project","active-issuer"],
-  redemption:["one-use","expires","bound-subject-agent-project-client-scopes","separate-human-deployment-consent","recheck-registry"]
+  protocol:"TCS-project-access/3",live:false,registry:"GSC-MAIL-0001",target:engine,
+  request:{channel:"gmail",receiver:"M000",purpose:"01",format:"GLP1",maxAgeSeconds:86400,
+    required:["protocol","target","mailNumber","requestId","agentId","clientId","projectId","scopes"],
+    scopes:["kb.read","kb.project"]},
+  verification:{tool:"registration_check",live:false,input:["eventId"],output:{matched:"boolean"},routing:"registered-domain-only"},
+  identity:["active-mail-number","verified-original-sender","unique-bidirectional-binding","current-mandate"],
+  approval:{channels:["dot-chat","wechat"],schedule:{action:"review",canIssue:false},
+    routes:["M001","M002","M003"],actions:["review","confirm","reject"],
+    selection:["pending-applications","explicit-mail-numbers"],challengeSeconds:300,requires:["verified-owner","same-channel","same-direct-conversation","same-dot","same-reviewed-list","explicit-confirmation"]},
+  delivery:{channel:"gmail",sender:"M000",purpose:"04",recipient:"verified-applicant-mailbox",maxAgeSeconds:600,
+    once:true,unknown:"lookup-only"},
+  redemption:["one-use","recheck-registry","same-subject-agent-client-project-scopes","separate-human-deployment-consent","independent-project-oauth"]
 };
 
 // 宿主适配层先对照已授权连接，提供原方法名及其实际调用句柄。禁止按相似名称匹配。

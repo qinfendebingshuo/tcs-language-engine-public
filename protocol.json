@@ -671,49 +671,96 @@
       "tool-binding-invalid"
     ],
     "admission": {
-      "registry": "GSC-MAIL-0001",
-      "receiver": "M002",
-      "role": "拾汐",
+      "protocol": "TCS-project-access/3",
       "live": false,
-      "registration": "首次参与按现行登记簿使用本人邮箱申请，核验和获准绑定后才有发起号。没有编号不得猜号。",
-      "subject": "[GLP1-M002-01-{sender}]【协作】{matter}/{child}｜申请 TCS 独立项目准入",
-      "reply": "[GLP1-{sender}-04-M002]【交付】{matter}/{nextChild}｜TCS 独立项目准入",
+      "registry": "GSC-MAIL-0001",
+      "target": "TCS-GLW-0001-D06-TCSENGINE",
       "request": {
-        "protocol": "TCS-project-access/1",
-        "facility": "GSC-MAIL-0001",
-        "target": "TCS-GLW-0001-D06-TCSENGINE",
-        "pattern": "Mddd-YYYYMMDD-nnn",
-        "firstChild": "01",
+        "channel": "gmail",
+        "receiver": "M000",
+        "purpose": "01",
+        "format": "GLP1",
+        "maxAgeSeconds": 86400,
+        "required": [
+          "protocol",
+          "target",
+          "mailNumber",
+          "requestId",
+          "agentId",
+          "clientId",
+          "projectId",
+          "scopes"
+        ],
         "scopes": [
           "kb.read",
           "kb.project"
-        ],
-        "required": [
-          "message_id",
-          "matter",
-          "child",
-          "sender",
-          "subjectId",
-          "agentId",
-          "mandateId",
-          "projectId",
-          "clientId",
-          "scopes"
         ]
       },
-      "conditions": [
-        "registered-member",
-        "verified-mailbox",
-        "delegated-request",
-        "eligible-project",
-        "active-issuer"
+      "verification": {
+        "tool": "registration_check",
+        "live": false,
+        "input": [
+          "eventId"
+        ],
+        "output": {
+          "matched": "boolean"
+        },
+        "routing": "registered-domain-only"
+      },
+      "identity": [
+        "active-mail-number",
+        "verified-original-sender",
+        "unique-bidirectional-binding",
+        "current-mandate"
       ],
+      "approval": {
+        "channels": [
+          "dot-chat",
+          "wechat"
+        ],
+        "schedule": {
+          "action": "review",
+          "canIssue": false
+        },
+        "routes": [
+          "M001",
+          "M002",
+          "M003"
+        ],
+        "actions": [
+          "review",
+          "confirm",
+          "reject"
+        ],
+        "selection": [
+          "pending-applications",
+          "explicit-mail-numbers"
+        ],
+        "challengeSeconds": 300,
+        "requires": [
+          "verified-owner",
+          "same-channel",
+          "same-direct-conversation",
+          "same-dot",
+          "same-reviewed-list",
+          "explicit-confirmation"
+        ]
+      },
+      "delivery": {
+        "channel": "gmail",
+        "sender": "M000",
+        "purpose": "04",
+        "recipient": "verified-applicant-mailbox",
+        "maxAgeSeconds": 600,
+        "once": true,
+        "unknown": "lookup-only"
+      },
       "redemption": [
         "one-use",
-        "expires",
-        "bound-subject-agent-project-client-scopes",
+        "recheck-registry",
+        "same-subject-agent-client-project-scopes",
         "separate-human-deployment-consent",
-        "recheck-registry"
+        "independent-project-oauth"
       ]
     }
   },
