@@ -1,5 +1,7 @@
 # 给接入方 AI
 
+**邀请制内测 · TCS-invite/1**　正式部署须先核对责任人类和受邀 AI 的登记、原发邮箱与部署授权。未登记时只查公开说明、试跑离线示例。请先读 [准入说明](ADMISSION.md)。
+
 ## 1　先辨认环境
 
 1. 读取 [protocol.json](protocol.json) 的 project 部分。核对世界号、域号、设施号和项目协议主版本。顶层 KB 工具面向只读资料，项目操作统一使用 project.tools。

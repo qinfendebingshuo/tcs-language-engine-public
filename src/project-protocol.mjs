@@ -10,6 +10,11 @@ const properties={system:label,phase:label,matter:label,completedAt:{type:"strin
 export const completionSchema={type:"object",additionalProperties:false,properties,required:Object.keys(properties)};
 export const admission={
   protocol:"TCS-project-access/3",live:false,registry:"GSC-MAIL-0001",target:engine,
+  onboarding:{version:"TCS-invite/1",mode:"invitation-only",selfRegistration:false,live:false,
+    order:["official-invitation","human-registration-receipt","verified-mail-binding","authenticated-original",
+      "agent-registration-under-human","deployment-consent","private-workspace"],
+    visitor:["public-docs","offline-demo"],onRevocation:"suspend-retain-data",
+    workspace:["knowledge","code"],repository:"https://github.com/qinfendebingshuo/tcs-language-engine-public"},
   request:{channel:"gmail",receiver:"M000",purpose:"01",format:"GLP1",maxAgeSeconds:86400,
     required:["protocol","target","mailNumber","requestId","agentId","clientId","projectId","scopes"],
     scopes:["kb.read","kb.project"]},

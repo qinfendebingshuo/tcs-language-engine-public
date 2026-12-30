@@ -4,6 +4,33 @@ import {empty, fail, name, revise} from "./model.mjs";
 import {isQuery, reader} from "./query.mjs";
 import {knowledge} from "./store.mjs";
 
+// 只描述已绑定的当前位置。查找、历史回看、挂载协作来源都不移动主体。
+function arrival(scope) {
+  const {worldId,accountId,projectId}=scope;
+  const path=[worldId];
+  let place="世界公共区", boundary="官方维护，当前只读";
+  let directions=["查公开设施","向入口问路"];
+  if (accountId) {
+    path.push(accountId);
+    place="独立工作房间";
+    boundary="仅当前账户，共同责任人不代表共享数据";
+    directions=["查看自己的项目清单","查询公共设施"];
+  }
+  if (projectId) {
+    path.push(projectId);
+    place="独立项目";
+    boundary="仅当前项目，写入和分享另行核权";
+    directions=["查看项目版本","查找项目资料"];
+  }
+  return Object.freeze({place,path:Object.freeze(path),boundary,directions:Object.freeze(directions)});
+}
+
+export function collaborationCue(shared,items) {
+  if (typeof shared!=="boolean" || !Array.isArray(items) || (!shared && items.length)) fail("invalid-inbox");
+  return {place:"世界协作区",boundary:shared?"仅获准分享的项目回执，正文单独核权":"协作未开启",
+    visible:items.length,directions:shared?["刷新获准回执","返回独立项目"]:["返回独立项目"]};
+}
+
 export function createWorld({worldId, facilities = [], open}) {
   name(worldId);
   if (typeof open !== "function") fail("invalid-storage");
@@ -49,11 +76,14 @@ export function createWorld({worldId, facilities = [], open}) {
     function space(projectId) {
       const scope = projectId === null ? identity : Object.freeze({...identity, projectId});
       const run = workspace("data", accountId, projectId);
-      return Object.freeze({scope, async request(query, execution) {
+      const environment=arrival(scope);
+      return Object.freeze({scope, environment, async request(query, execution) {
         // 请求体不能指定或切换归属。回复自带范围，恢复时先核对范围再取对象。
         if (["scope","layer","worldId","responsibleId","accountId","projectId","teamId"].some(
           key => Object.hasOwn(query ?? {}, key))) fail("scope-bound");
         const {workspace: internal, ...result}=await run(query, execution);
+        if (query.op==="info" && query.at===undefined)
+          return {scope,...result,environment:{...environment,revision:result.revision}};
         return {scope, ...result};
       }});
     }
@@ -80,7 +110,7 @@ export function createWorld({worldId, facilities = [], open}) {
   }
 
   return Object.freeze({
-    common, register:binding => account(binding, true), resume:binding => account(binding, false),
+    environment:arrival(publicScope), common, register:binding => account(binding, true), resume:binding => account(binding, false),
     team:Object.freeze({status:"reserved"})
   });
 }

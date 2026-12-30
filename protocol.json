@@ -675,6 +675,31 @@
       "live": false,
       "registry": "GSC-MAIL-0001",
       "target": "TCS-GLW-0001-D06-TCSENGINE",
+      "onboarding": {
+        "version": "TCS-invite/1",
+        "mode": "invitation-only",
+        "selfRegistration": false,
+        "live": false,
+        "order": [
+          "official-invitation",
+          "human-registration-receipt",
+          "verified-mail-binding",
+          "authenticated-original",
+          "agent-registration-under-human",
+          "deployment-consent",
+          "private-workspace"
+        ],
+        "visitor": [
+          "public-docs",
+          "offline-demo"
+        ],
+        "onRevocation": "suspend-retain-data",
+        "workspace": [
+          "knowledge",
+          "code"
+        ],
+        "repository": "https://github.com/qinfendebingshuo/tcs-language-engine-public"
+      },
       "request": {
         "channel": "gmail",
         "receiver": "M000",
