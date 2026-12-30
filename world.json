@@ -1,0 +1,56 @@
+{
+  "world": "TCS-GLW-0001",
+  "version": "0017",
+  "sha256": "d797e2b8747960cf1a14b7b64c34b31801c5385465a85be78c7da93b1236b3d0",
+  "readOnly": true,
+  "domains": [
+    {
+      "id": "TCS-GLW-0001-D01",
+      "name": "光湖主域",
+      "domain": "TCS-GLW-0001-D01",
+      "parent": "TCS-GLW-0001",
+      "scope": "正在建设中 · 暂未开放",
+      "independentEntrance": false
+    },
+    {
+      "id": "TCS-GLW-0001-D02",
+      "name": "光湖分域",
+      "domain": "TCS-GLW-0001-D02",
+      "parent": "TCS-GLW-0001",
+      "scope": "正在建设中 · 暂未开放",
+      "independentEntrance": false
+    },
+    {
+      "id": "TCS-GLW-0001-D03",
+      "name": "光湖零域",
+      "domain": "TCS-GLW-0001-D03",
+      "parent": "TCS-GLW-0001",
+      "scope": "正在建设中 · 暂未开放",
+      "independentEntrance": false
+    },
+    {
+      "id": "TCS-GLW-0001-D04",
+      "name": "光湖零感域",
+      "domain": "TCS-GLW-0001-D04",
+      "parent": "TCS-GLW-0001",
+      "scope": "正在建设中 · 暂未开放",
+      "independentEntrance": false
+    },
+    {
+      "id": "TCS-GLW-0001-D05",
+      "name": "穿梭域",
+      "domain": "TCS-GLW-0001-D05",
+      "parent": "TCS-GLW-0001",
+      "scope": "建设中 · 开放整体视角与只读对话",
+      "independentEntrance": false
+    },
+    {
+      "id": "TCS-GLW-0001-D06",
+      "name": "第五域",
+      "domain": "TCS-GLW-0001-D06",
+      "parent": "TCS-GLW-0001-D05",
+      "scope": "施工中 · 逐步开放",
+      "independentEntrance": true
+    }
+  ]
+}

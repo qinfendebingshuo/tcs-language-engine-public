@@ -9,7 +9,9 @@ process.umask(0o077);
 let db;
 try{
   const q=JSON.parse(readFileSync(0,"utf8"));
-  if(q?.op==="assess"){
+  if(q?.op==="world"){
+    console.log(readFileSync(new URL("./world.json",import.meta.url),"utf8").trim());
+  }else if(q?.op==="assess"){
     const decision=assessHost(q.host);
     console.log(JSON.stringify(decision));
     if(!decision.ready)process.exitCode=2;
