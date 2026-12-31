@@ -35,8 +35,8 @@
   "project": {
     "protocol": "TCS-project/1",
     "world": "TCS-GLW-0001",
-    "domain": "TCS-GLW-0001-D06",
-    "engine": "TCS-GLW-0001-D06-TCSENGINE",
+    "domain": "TCS-GLW-0001-FIFTH",
+    "engine": "TCS-GLW-0001-FIFTH-TCSENGINE",
     "authority": "本地演示不授予世界权限。远端必须核验当次登记、授权、版本、工作区和工具列表。",
     "scopes": [
       "kb.read",
@@ -674,7 +674,7 @@
       "protocol": "TCS-project-access/3",
       "live": false,
       "registry": "GSC-MAIL-0001",
-      "target": "TCS-GLW-0001-D06-TCSENGINE",
+      "target": "TCS-GLW-0001-FIFTH-TCSENGINE",
       "onboarding": {
         "version": "TCS-invite/1",
         "mode": "invitation-only",

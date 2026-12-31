@@ -1,8 +1,16 @@
 {
   "world": "TCS-GLW-0001",
-  "version": "0019",
-  "sha256": "c5e7feb4a49d77d59909b46d90bdb3865cb0e7718f50602c4e4b0e3e6fabb045",
+  "version": "0020",
+  "sha256": "2b3d57359bf9cd7f8e17176acc13ff2fbcf0f1736ee9498210bd2187f71bb49c",
   "readOnly": true,
+  "collaboration": {
+    "id": "TCS-GLW-0001-FIFTH-OFFICE",
+    "name": "协作办公区",
+    "domain": "TCS-GLW-0001-FIFTH",
+    "parent": "TCS-GLW-0001-FIFTH-OPS",
+    "scope": "施工中 · 逐步开放",
+    "readOnly": true
+  },
   "domains": [
     {
       "id": "TCS-GLW-0001-D01",
@@ -45,9 +53,9 @@
       "independentEntrance": false
     },
     {
-      "id": "TCS-GLW-0001-D06",
+      "id": "TCS-GLW-0001-FIFTH",
       "name": "第五域",
-      "domain": "TCS-GLW-0001-D06",
+      "domain": "TCS-GLW-0001-FIFTH",
       "parent": "TCS-GLW-0001-D05",
       "scope": "施工中 · 逐步开放",
       "independentEntrance": true

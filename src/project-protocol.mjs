@@ -1,5 +1,5 @@
 // 公开协议只使用结构化值，不访问宿主、账户、网络或文件。
-export const world="TCS-GLW-0001",domain=world+"-D06",engine=domain+"-TCSENGINE";
+export const world="TCS-GLW-0001",domain=world+"-FIFTH",engine=domain+"-TCSENGINE";
 export const completionOps=Object.freeze(["info","get","preview","commit","lookup"]);
 const label={type:"string",minLength:1,maxLength:180,pattern:"^[^\\u0000-\\u001f\\u007f]+$"};
 const sha={type:"string",pattern:"^[0-9a-f]{64}$"};
