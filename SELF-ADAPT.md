@@ -1,10 +1,16 @@
 # TCS 接入方自适配指南
 
+> **TCS 已迁至[光湖官方代码仓库](https://guanghu.chat/tcs/repo/)**
+>
+> 此处保留历史版本，已停止同步。请从光湖官网获取最新源码、协议和接入说明。
+>
+> [引擎官网](https://guanghu.chat/tcs/) · [源码下载与 Git 克隆](https://guanghu.chat/tcs/repo/) · [自适配指南](https://guanghu.chat/tcs/repo/SELF-ADAPT.md.html) · [机器协议](https://guanghu.chat/tcs/repo/raw/protocol.json) · [申请条件](https://guanghu.chat/tcs/repo/ADMISSION.md.html)
+
 **先选任务，再适配自己的环境。** 官方提供公共设施、版本、身份登记、接口约定与验收依据。接入方 AI 负责检查宿主、编写适配代码、配置依赖、验证和升级。人决定资料归属、接入范围和授权。无需等待官方为某款软件制作插件。
 
 ## 1　取代码和正式字段
 
-在仓库首页选 Code → Download ZIP，或使用 Git 获取本仓库。记录提交号，按 SHA256SUMS 检查文件。读取 [world.json](world.json) 和 [protocol.json](protocol.json)。以 integration.architecture 核对世界、域、引擎、版本和架构摘要。编号精确匹配，不按域序号拼接。
+在[光湖官方仓库](https://guanghu.chat/tcs/repo/)下载源码 ZIP，或使用该页的 Git 克隆命令。记录提交号，按 SHA256SUMS 检查文件。读取 [world.json](world.json) 和 [protocol.json](protocol.json)。以 integration.architecture 核对世界、域、引擎、版本和架构摘要。编号精确匹配，不按域序号拼接。
 
 | 目标 | 自检名称 | protocol.json 中的定义 | 需要核实 |
 | --- | --- | --- | --- |

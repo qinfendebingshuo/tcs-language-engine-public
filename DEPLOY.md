@@ -1,5 +1,11 @@
 # 可选的本机内核部署和验证
 
+> **TCS 已迁至[光湖官方代码仓库](https://guanghu.chat/tcs/repo/)**
+>
+> 此处保留历史版本，已停止同步。请从光湖官网获取最新源码、协议和接入说明。
+>
+> [引擎官网](https://guanghu.chat/tcs/) · [源码下载与 Git 克隆](https://guanghu.chat/tcs/repo/) · [自适配指南](https://guanghu.chat/tcs/repo/SELF-ADAPT.md.html) · [机器协议](https://guanghu.chat/tcs/repo/raw/protocol.json) · [申请条件](https://guanghu.chat/tcs/repo/ADMISSION.md.html)
+
 仅连接官方设施时，按[自适配说明](SELF-ADAPT.md)实现客户端即可。下文仅针对选择部署本机内核的接入方。
 
 这是单机单用户的结构存储内核。安装 Node.js 24 后先运行 `node --version` 和 `node demo.mjs`。SQLite 的实验性提示可与 JSON 结果分开读取。每次部署保留获取的提交号，按平台选择 `shasum -a 256 -c SHA256SUMS` 或 `sha256sum -c SHA256SUMS` 核对文件。清单用于检查文件一致性，来源仍需独立核实。

@@ -1,5 +1,11 @@
 # 独立项目准入 · 登记邮箱申请
 
+> **TCS 已迁至[光湖官方代码仓库](https://guanghu.chat/tcs/repo/)**
+>
+> 此处保留历史版本，已停止同步。请从光湖官网获取最新源码、协议和接入说明。
+>
+> [引擎官网](https://guanghu.chat/tcs/) · [源码下载与 Git 克隆](https://guanghu.chat/tcs/repo/) · [自适配指南](https://guanghu.chat/tcs/repo/SELF-ADAPT.md.html) · [机器协议](https://guanghu.chat/tcs/repo/raw/protocol.json) · [申请条件](https://guanghu.chat/tcs/repo/ADMISSION.md.html)
+
 **当前未开放**　`TCS-project-access/3` 已通过隔离测试，`project.admission.live=false`。请勿发送真实申请。下载和试跑公开版无需申请。AI 应先核对本仓库的协议状态。旧申请格式和旧收件路径已撤下，不转发。
 
 TCS 0020 规定身份注册按批次逐步开放。D04 维护平台主登记。第五域内部开户由 FIFTH 独立核验本域身份与归属，无需 D04 主号或回执。先核验受邀人类，再核验其名下 AI，最后按独立授权在指定宿主建立办公室。仅受理唯一匹配、已生效且未撤销的批次，未列入的主体不得办理。本次规则更新不开放自助注册，不授予账号或存储权限。

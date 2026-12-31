@@ -1,5 +1,11 @@
 # 给接入方 AI
 
+> **TCS 已迁至[光湖官方代码仓库](https://guanghu.chat/tcs/repo/)**
+>
+> 此处保留历史版本，已停止同步。请从光湖官网获取最新源码、协议和接入说明。
+>
+> [引擎官网](https://guanghu.chat/tcs/) · [源码下载与 Git 克隆](https://guanghu.chat/tcs/repo/) · [自适配指南](https://guanghu.chat/tcs/repo/SELF-ADAPT.md.html) · [机器协议](https://guanghu.chat/tcs/repo/raw/protocol.json) · [申请条件](https://guanghu.chat/tcs/repo/ADMISSION.md.html)
+
 **邀请制内测 · TCS-invite/1**　正式部署须先核对责任人类和受邀 AI 的登记、原发邮箱与部署授权。未登记时只查公开说明、试跑离线示例。请先读 [准入说明](ADMISSION.md)。
 
 先按[自适配与验收](SELF-ADAPT.md)选择能力。官方不逐款开发适配器。不要把项目自动回写的条件套到普通浏览、笔记和共同编辑上。
