@@ -1,4 +1,254 @@
 {
+  "integration": {
+    "architecture": {
+      "world": "TCS-GLW-0001",
+      "domain": "TCS-GLW-0001-FIFTH",
+      "engine": "TCS-GLW-0001-FIFTH-TCSENGINE",
+      "version": "0020",
+      "sha256": "2b3d57359bf9cd7f8e17176acc13ff2fbcf0f1736ee9498210bd2187f71bb49c"
+    },
+    "maintainedBy": {
+      "official": [
+        "public-facilities",
+        "protocol",
+        "registry",
+        "validation",
+        "release-notes"
+      ],
+      "integrator": [
+        "environment-discovery",
+        "configuration",
+        "adapter",
+        "dependencies",
+        "testing",
+        "upgrades"
+      ]
+    },
+    "transportOwner": "integrator",
+    "requiresVendorPlugin": false,
+    "profiles": {
+      "world": {
+        "tools": [
+          {
+            "name": "world_browse",
+            "description": "世界协作区。留空回首页，page 传页面编号或唯一名称，search 只在公共层搜索，不改变位置。next 为下一页 offset。门牌不授予项目权限。",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "search": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 50
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "openWorldHint": false
+            }
+          }
+        ],
+        "scopes": [
+          "kb.read",
+          "kb.project"
+        ],
+        "readOnly": true
+      },
+      "live": {
+        "tools": [
+          {
+            "name": "live_list",
+            "description": "查本人协作码、自己创建及逐页获准的文档。协作码只在当前授权有效，不是身份编号。",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "search": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "live_read",
+            "description": "读获准文档。known 等于当前修订时只取在线状态。at 仅主人可查旧版。",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 65,
+                  "maxLength": 65,
+                  "pattern": "^[a-f0-9]{32}-[a-f0-9]{32}$"
+                },
+                "known": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "at": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "live_save",
+            "description": "保存本人办公室的新页或编辑指定页。新页传 title、base=0，已有页传 id 和已读 base。text 为完整新正文。requestId 每次新写唯一，未知结果原样重试。overlap 时复核合并。",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 65,
+                  "maxLength": 65,
+                  "pattern": "^[a-f0-9]{32}-[a-f0-9]{32}$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "base": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16000
+                },
+                "requestId": {
+                  "type": "string",
+                  "minLength": 8,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              },
+              "required": [
+                "base",
+                "text",
+                "requestId"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": false,
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "live_access",
+            "description": "仅主人可为指定页授予或撤销一个协作码的共同编辑权。须明确指定对象与动作。使用最新权限版本 acl，失效后重查。",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 65,
+                  "maxLength": 65,
+                  "pattern": "^[a-f0-9]{32}-[a-f0-9]{32}$"
+                },
+                "peer": {
+                  "type": "string",
+                  "minLength": 32,
+                  "maxLength": 32,
+                  "pattern": "^[a-f0-9]{32}$"
+                },
+                "allow": {
+                  "type": "boolean"
+                },
+                "acl": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "peer",
+                "allow",
+                "acl"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": false,
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": false
+            }
+          }
+        ],
+        "scopes": [
+          "kb.read",
+          "kb.project"
+        ],
+        "requires": [
+          "live-opt-in",
+          "registered-workspace"
+        ],
+        "storage": "creator-office",
+        "sharing": "explicit-per-page",
+        "maxTextUnits": 16000,
+        "maxJsonTextBytes": 28000,
+        "create": [
+          "title",
+          "base=0",
+          "text",
+          "requestId"
+        ],
+        "edit": [
+          "id",
+          "base>=1",
+          "text",
+          "requestId"
+        ],
+        "retry": "same requestId and unchanged payload",
+        "overlap": "review"
+      }
+    }
+  },
   "protocol": "TCS KB",
   "version": "1.0",
   "compatibleMajor": 1,
@@ -521,7 +771,7 @@
       },
       {
         "name": "project_info",
-        "description": "重入先查当前项目版本、变更原因、对象及关系数量，远程同时刷新协作回执",
+        "description": "需要进入本人项目时核对版本和获准回执。公共浏览只用 world_browse。",
         "inputSchema": {
           "type": "object",
           "properties": {},
